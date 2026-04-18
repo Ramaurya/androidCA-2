@@ -1,0 +1,115 @@
+package com.example.sem6
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import com.example.sem6.ui.theme.SEM6Theme
+import kotlinx.coroutines.delay
+
+class CA1EXAM : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            App();
+
+        }
+    }
+}
+
+@Composable
+fun App() {
+
+    var showSplash by remember { mutableStateOf(true) }
+
+    if (showSplash) {
+        SplashScreen {
+            showSplash = false
+        }
+    } else {
+        CourseListScreen()
+    }
+}
+@Composable
+fun SplashScreen(onFinish: () -> Unit) {
+
+    LaunchedEffect(Unit) {
+        delay(3000)
+        onFinish()
+    }
+
+    Text("Institute Logo")
+}
+@Composable
+fun CourseListScreen() {
+
+    var isLoading by remember { mutableStateOf(true) }
+
+    LaunchedEffect(Unit) {
+        delay(2000)
+        isLoading = false
+    }
+
+    if (isLoading) {
+        CircularProgressIndicator()
+    } else {
+        CourseList()
+    }
+}
+data class Course(
+        val name: String,
+    val duration: String,
+    val rating: Int
+)
+@Composable
+fun CourseList() {
+
+    val courses = listOf(
+        Course("Android", "3 Months", 4),
+        Course("Python", "2 Months", 5),
+        Course("Java", "4 Months", 3)
+    )
+
+    LazyColumn {
+        items(courses) {
+            CourseItem(it)
+        }
+    }
+}
+
+@Composable
+fun CourseItem(course: Course) {
+
+    Text(course.name)
+    Text(course.duration)
+
+    RatingBar(course.rating)
+}
+@Composable
+fun RatingBar(rating: Int) {
+
+    Row {
+        repeat(rating) {
+            Text("⭐")
+        }
+    }
+}
+
+
